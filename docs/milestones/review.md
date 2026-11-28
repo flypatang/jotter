@@ -21,7 +21,7 @@ State checked on 2026-11-07, about 21:00 UTC, with `gh` and `git` against `main`
 | 1 | Run the mailbox.org check: desktop to mailbox.org to a second desktop. This is M4's exit criterion | [m4.md, checklist](m4.md#checklist-for-the-maintainer-mailboxorg) | Not run. M4 is merged but not closed. Nothing about mailbox.org's WebDAV has been tried |
 | 2 | Run the phone and PC check: over Tailscale and over WebDAV. This is M5's exit criterion | [m5.md, checklist](m5.md#checklist-for-the-maintainer-phone-and-pc) | Not run. No real phone, tailnet or WebDAV server has been used from Android |
 | 3 | Work through the before-v1.0 checklist: raise the version, dry run on `main`, AppImage on your desktop, signed APK on your phone, debug log, export and restore | [m6.md, checklist](m6.md#checklist-for-the-maintainer-before-tagging-v10) | Not started. `gradle.properties` says `0.1.0`, code `1`. `release.yml` has never run on `main` or a tag. No keystore exists |
-| 4 | Close issues #28 to #32. [PR #34](https://github.com/sameerkrmishra/jotter/pull/34) fixed their two bugs; the orchestrator was not permitted to close them. [m6.md](m6.md#what-comes-after-m6) asks for a passing nightly on `7462101` or later first | [m6.md, issue #28](m6.md#issue-28-fixed-by-34) | All five open. The last nightly (2026-11-07 10:20 UTC) ran on `ac80a9d`, before #34, and failed. No nightly has run since. CI on `main` at `7462101` and `ac54ea5` was still running; `Reproducible` passed on `7462101` |
+| 4 | Close issues #28 to #32. [PR #34](https://github.com/sameerkrmishra/jotter/pull/34) fixed their two bugs; the orchestrator was not permitted to close them. [m6.md](m6.md#what-comes-after-m6) asks for a passing nightly on `7462101` or later first | [m6.md, issue #28](m6.md#issue-28-fixed-by-34) | All five open. The last failing nightly (2026-11-07 10:20 UTC) ran on `ac80a9d`, before #34. Since #34, every scheduled nightly from 2026-11-08 to 2026-11-28 passed: 21 consecutive runs, 50,000 seeds each. CI on `main` at `7462101` and `ac54ea5` was still running; `Reproducible` passed on `7462101` |
 | 5 | Decide whether and when to tag v1.0. Tagging and publishing are yours alone: CI only makes a draft release | [RELEASING.md](../../RELEASING.md), steps 3 to 7 | No tag, no release, draft or published, on GitHub. Nothing is submitted to F-Droid |
 
 Steps 1 and 2 also open the desktop app in a real window for the first time since M2.
@@ -82,8 +82,8 @@ Scrutinise these first. Most are hard or impossible to change after release.
 | a26 | The PC syncs with the hub's folder directly, as a local folder backend | The PC is one more device on its own hub and relays to its other backends | [ADR-0015](../adr/0015-pc-hub-peer-protocol.md), [M4](m4.md#decisions-made) | (orchestrator) |
 | a27 | Jotter never changes or replaces a damaged database; it points to a backup or a fresh start | Never make damage worse | [troubleshooting](../guide/troubleshooting.md), [M6](m6.md#decisions-made) | (orchestrator) |
 | a28 | Export database is `VACUUM INTO`, checked, then renamed into place; there is no import, and no restore on Android | A consistent copy while the app runs, never over the live file | `NoteStore.exportTo`, `DatabaseExport`, [M6](m6.md#decisions-made) | (orchestrator) |
-| a29 | A merge's id is the SHA-256 of canonical bytes: the domain `jotter-merge-v1\n`, then note id, parents, stamp, losing parent, content, title, body, tags, pinned and state, in that order and form | Every device must derive the same id for the same merge; `MergeHashTest` pins the bytes | [ADR-0013, canonical bytes](../adr/0013-merge-base-and-covered-heads.md), [M3](m3.md#decisions-made) | Fixed at 1.0 |
-| a30 | Tags compare exactly and keep their case; normalisation trims and collapses a fixed list of whitespace characters, with no Unicode tables | Every platform derives the same tag sets and merge hashes | [ADR-0003, refinements](../adr/0003-revision-dag-and-three-way-merge.md), [M1](m1.md#decisions-made) | Fixed at 1.0 |
+| a29 | A merge's id is the SHA-256 of canonical bytes: the domain `jotter-merge-v1\n`, then note id, parents, stamp, losing parent, content, title, body, tags, pinned and state, in that order and form | Every device must derive the same id for the same merge; `MergeHashTest` pins the bytes | [ADR-0013, canonical bytes](../adr/0013-merge-base-and-covered-heads.md) | Fixed at 1.0 |
+| a30 | Tags compare exactly and keep their case; normalisation trims and collapses a fixed list of whitespace characters, with no Unicode tables | Every platform derives the same tag sets and merge hashes | [ADR-0003, refinements](../adr/0003-revision-dag-and-three-way-merge.md) | Fixed at 1.0 |
 
 ### (b) Security and secrets (17)
 
@@ -123,7 +123,7 @@ Scrutinise these first. Most are hard or impossible to change after release.
 | c10 | The CLI is inside the AppImage, chosen by the name `jotter` or a first argument `cli`, and also shipped alone as a zip | One download; the zip starts faster (~146 ms vs ~450 ms) | [ADR-0020](../adr/0020-linux-desktop-package.md), [M6](m6.md#decisions-made) | (orchestrator) |
 | c11 | AppImage `type2-runtime` pinned by SHA-256, packed with mksquashfs; no update information; pinned `ubuntu-24.04` runner | Reproducible builds; the app contacts nothing but its backends | [ADR-0020](../adr/0020-linux-desktop-package.md), [M6](m6.md#decisions-made) | (orchestrator) |
 | c12 | `release.yml` makes a draft release only | Signing and publishing stay with you | [RELEASING.md](../../RELEASING.md), [M6](m6.md#decisions-made) | (orchestrator) |
-| c13 | The hub's wire protocol: HTTP/1.1, `GET /jotter-peer/v1/ping`, `GET .../list?prefix=P`, `GET` and `PUT .../blob?path=P`, paths in the query string, every answer carrying `Jotter-Peer-Protocol: 1` | One protocol file both sides use; a later version goes under `/v2/` | [ADR-0015, transport and protocol](../adr/0015-pc-hub-peer-protocol.md), [M4](m4.md#decisions-made) | Fixed at 1.0 (paired phones speak v1) |
+| c13 | The hub's wire protocol: HTTP/1.1, `GET /jotter-peer/v1/ping`, `GET .../list?prefix=P`, `GET` and `PUT .../blob?path=P`, paths in the query string, every answer carrying `Jotter-Peer-Protocol: 1` | One protocol file both sides use; a later version goes under `/v2/` | [ADR-0015, transport and protocol](../adr/0015-pc-hub-peer-protocol.md) | Fixed at 1.0 (paired phones speak v1) |
 | c14 | A pairing token is `<id>.<secret>`: 32 hex digits naming the device, then 32 random bytes in unpadded base64url, sent as `Authorization: Bearer` | 244 bits cannot be guessed, so the hub can keep a plain SHA-256 | [ADR-0015, authentication](../adr/0015-pc-hub-peer-protocol.md), [M4](m4.md#decisions-made) | Fixed at 1.0 (existing pairings) |
 | c15 | The desktop entry and AppStream metadata are named `io.github.sameerkrmishra.jotter`, the same as the Android `applicationId` | One reverse-DNS id for the app | [ADR-0020](../adr/0020-linux-desktop-package.md); Android: [`app/android/build.gradle.kts`](../../app/android/build.gradle.kts), recorded in no ADR | Fixed at 1.0 (Android updates, F-Droid and menu entries key on it) |
 
@@ -186,7 +186,7 @@ modules, M2's packaging gap, M4's SLF4J warnings, the M3 nightly that never ran)
 
 **Testing gaps**
 
-- No nightly has passed. The one after #34 has not run yet.
+- The nightly is no longer a gap: after #34, every scheduled nightly from 2026-11-08 to 2026-11-28 passed: 21 consecutive runs, 50,000 seeds each.
 - An API 26 device-test failure on `main` after #22 was treated as a flake and not
   investigated ([m6.md](m6.md)).
 - Mutation results in `core/sync/scripts/mutants.py` are not committed; one mutant ("lost
@@ -236,7 +236,8 @@ Full lists: [M1](m1.md#known-limitations-and-what-was-not-verified),
 - **Simulator.** Up to 5 devices plus restored backups, 1 to 3 in-memory backends, random
   edits, crashes and faults, asserting full convergence and no lost line. 800 seeds in
   `check`, 3000 in `simulate`, 50,000 a night in [`nightly.yml`](../../.github/workflows/nightly.yml).
-  Its first five nights all failed and found two real bugs, fixed in #34. No real backend,
+  Its first five nights all failed and found two real bugs, fixed in #34; every night since,
+  2026-11-08 to 2026-11-28 (21 runs), has passed. No real backend,
   app or UI code runs in it ([m3.md](m3.md#what-it-does-not-cover)).
 - **Coverage gate.** 95% line and branch, JVM classes only. Native and device tests do not
   count, and the exclusions in e6 apply.
