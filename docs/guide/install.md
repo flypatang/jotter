@@ -9,7 +9,7 @@ Each release has three files you might want, and a list of checksums:
 
 | File | What it is |
 |---|---|
-| `Jotter-X.Y.Z-x86_64.AppImage` | The Linux desktop app, with the `jotter` command inside. Needs nothing else |
+| `Jotter-X.Y.Z-x86_64.AppImage` | The Linux desktop app, with the `jotter` command inside. Has its own Java runtime; needs FUSE |
 | `jotter-cli-X.Y.Z.zip` | The `jotter` command alone. Needs Java 21 or newer. Starts faster |
 | `jotter-X.Y.Z.apk` | The Android app, for Android 8.0 and newer |
 | `SHA256SUMS` | Checksums of the files above |
