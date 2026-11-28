@@ -62,22 +62,7 @@ class SharedLogTest {
 
     @Test
     fun processesWritingAtOnceLoseAndCutNoLineWhileTheyRotate() {
-        val java = Path(System.getProperty("java.home"), "bin", "java").toString()
-        val processes =
-            (1..WRITERS).map {
-                ProcessBuilder(
-                    java,
-                    "-cp",
-                    System.getProperty("java.class.path"),
-                    "io.github.flypatang.jotter.core.logging.LogWriterMainKt",
-                    logs.toString(),
-                    LINES.toString(),
-                ).inheritIO().start()
-            }
-        processes.forEach {
-            assertTrue(it.waitFor(TIMEOUT_SECONDS, TimeUnit.SECONDS), "a writer hung")
-            assertEquals(0, it.exitValue())
-        }
+        runWriters()
         val lines =
             LogFiles(logs.toOkioPath())
                 .recent("shared", Int.MAX_VALUE)
@@ -97,7 +82,44 @@ class SharedLogTest {
         assertTrue(Files.list(logs).count() > 2, "the log never rotated")
     }
 
+    /**
+     * Runs [WRITERS] processes of [LogWriterMain] at once and waits for them, all of them within
+     * [TIMEOUT_SECONDS]. Their output goes to files, not to this test's own, which Gradle reads: a
+     * process left running with those open would keep the test task from ending. Whatever is still
+     * running when this returns or throws is killed.
+     */
+    private fun runWriters() {
+        val java = Path(System.getProperty("java.home"), "bin", "java").toString()
+        val outputs = (1..WRITERS).map { root.resolve("writer-$it.out").toFile() }
+        val processes = mutableListOf<Process>()
+        try {
+            outputs.forEach { output ->
+                processes +=
+                    ProcessBuilder(
+                        java,
+                        "-cp",
+                        System.getProperty("java.class.path"),
+                        "io.github.flypatang.jotter.core.logging.LogWriterMainKt",
+                        logs.toString(),
+                        LINES.toString(),
+                    ).redirectErrorStream(true)
+                        .redirectOutput(output)
+                        .start()
+            }
+            val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(TIMEOUT_SECONDS)
+            processes.zip(outputs).forEach { (process, output) ->
+                val left = (deadline - System.nanoTime()).coerceAtLeast(0)
+                assertTrue(process.waitFor(left, TimeUnit.NANOSECONDS), "a writer hung")
+                assertEquals(0, process.exitValue(), output.readText())
+            }
+        } finally {
+            processes.forEach { it.destroyForcibly() }
+            processes.forEach { it.waitFor(KILL_SECONDS, TimeUnit.SECONDS) }
+        }
+    }
+
     private companion object {
         const val TIMEOUT_SECONDS = 120L
+        const val KILL_SECONDS = 10L
     }
 }
