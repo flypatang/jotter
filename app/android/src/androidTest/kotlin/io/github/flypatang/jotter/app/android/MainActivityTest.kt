@@ -3,6 +3,8 @@ package io.github.flypatang.jotter.app.android
 import android.text.InputType
 import android.view.inputmethod.EditorInfo
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -156,21 +158,32 @@ class MainActivityTest {
         }
     }
 
-    /** The input type that the focused field asks the keyboard for. */
-    private fun focusedInputType(scenario: ActivityScenario<MainActivity>): Int {
-        var type = 0
-        scenario.onActivity { activity ->
-            val view = checkNotNull(activity.window.decorView.findFocus()) { "nothing focused" }
-            val info = EditorInfo()
-            checkNotNull(view.onCreateInputConnection(info)) { "no text input" }
-            type = info.inputType
-        }
-        return type
-    }
-
-    private fun focus(tag: String) {
+    /**
+     * Taps the field that holds [length] characters and returns the input type it asks the
+     * keyboard for. The click reaches Compose at once, but the View's focus and the field's text
+     * input session come later, so this waits until the input connection describes this field:
+     * its cursor sits after its own text, which no other field has the same length of.
+     */
+    private fun inputTypeOf(
+        scenario: ActivityScenario<MainActivity>,
+        tag: String,
+        length: Int,
+    ): Int {
         compose.onNodeWithTag(tag).performScrollTo().performClick()
-        compose.waitForIdle()
+        var type: Int? = null
+        compose.waitUntil(TIMEOUT_MS) {
+            val focused = compose.onAllNodes(hasTestTag(tag) and isFocused())
+            if (focused.fetchSemanticsNodes().isNotEmpty()) {
+                scenario.onActivity { activity ->
+                    val info = EditorInfo()
+                    val view = activity.window.decorView.findFocus()
+                    val connection = view?.onCreateInputConnection(info)
+                    if (connection != null && info.initialSelEnd == length) type = info.inputType
+                }
+            }
+            type != null
+        }
+        return checkNotNull(type)
     }
 
     @Test
@@ -179,10 +192,14 @@ class MainActivityTest {
             compose.awaitText("Sync")
             compose.onNodeWithText("Sync").performClick()
             compose.awaitText(FOLDERS_UNAVAILABLE)
+            // A different length in each field tells whose input connection is read.
+            val fields = listOf("server-password", "hub-token", "server-url")
+            fields.forEachIndexed { i, tag ->
+                compose.onNodeWithTag(tag).performScrollTo().performTextInput("a".repeat(i + 1))
+            }
             // The WebDAV form's app password and the hub's pairing token.
-            listOf("server-password", "hub-token").forEach { tag ->
-                focus(tag)
-                val type = focusedInputType(scenario)
+            fields.take(2).forEachIndexed { i, tag ->
+                val type = inputTypeOf(scenario, tag, i + 1)
                 assertEquals(InputType.TYPE_CLASS_TEXT, type and InputType.TYPE_MASK_CLASS, tag)
                 assertEquals(
                     InputType.TYPE_TEXT_VARIATION_PASSWORD,
@@ -192,8 +209,7 @@ class MainActivityTest {
                 assertEquals(0, type and InputType.TYPE_TEXT_FLAG_AUTO_CORRECT, tag)
             }
             // The check can tell: the URL is an ordinary field.
-            focus("server-url")
-            val url = focusedInputType(scenario)
+            val url = inputTypeOf(scenario, "server-url", 3)
             assertTrue(
                 url and InputType.TYPE_MASK_VARIATION != InputType.TYPE_TEXT_VARIATION_PASSWORD,
             )
