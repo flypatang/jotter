@@ -4,6 +4,7 @@ import okio.Path
 import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.channels.FileChannel
+import java.nio.file.FileAlreadyExistsException
 import java.nio.file.Files
 import java.nio.file.Paths
 import java.nio.file.StandardOpenOption.APPEND
@@ -22,13 +23,23 @@ internal actual fun createPrivateDirectory(directory: Path) {
     path.parent?.let(Files::createDirectories)
     if (!Files.isDirectory(path)) {
         try {
-            Files.createDirectory(path, mode(DIRECTORY_MODE))
-        } catch (_: UnsupportedOperationException) {
-            // A file system without POSIX modes.
-            Files.createDirectory(path)
+            createDirectory(path)
+        } catch (_: FileAlreadyExistsException) {
+            // Another process made it since the check, as CLI commands started at once do on the
+            // first run, or something else is in the way. Only the second is a failure.
         }
+        if (!Files.isDirectory(path)) throw IOException("$directory is not a directory")
     }
     tighten(path, DIRECTORY_MODE)
+}
+
+private fun createDirectory(path: JavaPath) {
+    try {
+        Files.createDirectory(path, mode(DIRECTORY_MODE))
+    } catch (_: UnsupportedOperationException) {
+        // A file system without POSIX modes.
+        Files.createDirectory(path)
+    }
 }
 
 internal actual fun appendPrivate(
