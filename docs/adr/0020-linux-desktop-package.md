@@ -53,7 +53,7 @@ the desktop app, the CLI and one Java runtime; the CLI is also released alone as
   the name `jotter`; the desktop app under any other name. So `ln -s
   ~/Applications/Jotter-*.AppImage ~/.local/bin/jotter` puts the CLI on `PATH`, and the
   AppImage itself stays the app.
-- A desktop entry, AppStream metadata and the icon, named `io.github.sameerkrmishra.jotter`.
+- A desktop entry, AppStream metadata and the icon, named `io.github.flypatang.jotter`.
   The entry's `Exec` is `jotter-desktop`, so that it never names the CLI.
 
 **Packing** (`app/desktop/scripts/appimage.sh`): mksquashfs over the directory, with zstd, then

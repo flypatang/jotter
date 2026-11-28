@@ -3,7 +3,7 @@
 No release is published yet. Until then, build from source: see
 [Before a release](#before-a-release-build-from-source) below.
 
-Every release will be on the [Releases page](https://github.com/sameerkrmishra/jotter/releases).
+Every release will be on the [Releases page](https://github.com/flypatang/jotter/releases).
 It has three files you might want, and a list of checksums:
 
 | File | What it is |

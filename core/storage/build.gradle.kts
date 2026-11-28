@@ -9,7 +9,7 @@ sqldelight {
     databases {
         create("JotterDatabase") {
             // Generated code is excluded from the coverage gate by this package (jotter.root).
-            packageName = "io.github.sameerkrmishra.jotter.core.storage.db"
+            packageName = "io.github.flypatang.jotter.core.storage.db"
             // core:sqlite's driver is synchronous (ADR-0002).
             generateAsync = false
             dialect(libs.sqldelight.dialect.sqlite344)
@@ -74,7 +74,7 @@ tasks.register<JavaExec>("searchBenchmark") {
     description = "Measures search over 10,000 synthetic notes on the JVM."
     val benchmark = kotlin.jvm().compilations.getByName("benchmark")
     classpath = files(benchmark.output.allOutputs, benchmark.runtimeDependencyFiles)
-    mainClass = "io.github.sameerkrmishra.jotter.core.storage.SearchBenchmarkKt"
+    mainClass = "io.github.flypatang.jotter.core.storage.SearchBenchmarkKt"
 }
 
 kover {

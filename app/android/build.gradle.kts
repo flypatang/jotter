@@ -40,17 +40,17 @@ require(releaseKeystore == null || !configurationCacheRequested) {
 }
 
 android {
-    namespace = "io.github.sameerkrmishra.jotter.app.android"
+    namespace = "io.github.flypatang.jotter.app.android"
 
     defaultConfig {
-        applicationId = "io.github.sameerkrmishra.jotter"
+        applicationId = "io.github.flypatang.jotter"
         versionCode = releaseVersionCode
         versionName = releaseVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // The end-to-end test needs the PC's half on the host: scripts/hub-e2e.sh runs it alone,
         // with `am instrument`. Left out of Gradle's runs, so that CI counts no skipped test.
         testInstrumentationRunnerArguments["notClass"] =
-            "io.github.sameerkrmishra.jotter.app.android.HubEndToEndTest"
+            "io.github.flypatang.jotter.app.android.HubEndToEndTest"
     }
 
     if (releaseKeystore != null) {

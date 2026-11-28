@@ -7,7 +7,7 @@ plugins {
 
 application {
     applicationName = "jotter"
-    mainClass = "io.github.sameerkrmishra.jotter.app.cli.MainKt"
+    mainClass = "io.github.flypatang.jotter.app.cli.MainKt"
 }
 
 // A smaller, faster script than Gradle's, with the JVM flags for startup. See README.md.

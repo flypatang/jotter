@@ -36,7 +36,7 @@ kotlin {
         // The namespace follows the Gradle path, e.g. :core:model -> ...jotter.core.model. A
         // hyphen is not valid in a package name: :app:shared-ui -> ...jotter.app.sharedui.
         namespace =
-            "io.github.sameerkrmishra.jotter" +
+            "io.github.flypatang.jotter" +
             project.path.replace(':', '.').replace("-", "")
         compileSdk = 36
         // Android 8.0. Covers nearly all devices in use and gives us java.time without desugaring.

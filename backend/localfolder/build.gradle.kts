@@ -36,5 +36,5 @@ kotlin {
 // need them. Without links, a store without the lock cannot write at all.
 deviceTest {
     runnerArguments["notAnnotation"] =
-        "io.github.sameerkrmishra.jotter.backend.localfolder.NeedsHardLinks"
+        "io.github.flypatang.jotter.backend.localfolder.NeedsHardLinks"
 }

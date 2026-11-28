@@ -86,7 +86,7 @@ grep -q "^$id"$'\t' <<<"$listing" || fail "jotter (symlink) list did not show th
 echo "ok: started as jotter, the CLI ran"
 
 # The desktop entry's Exec must start the app, not the CLI.
-entry=io.github.sameerkrmishra.jotter.desktop
+entry=io.github.flypatang.jotter.desktop
 if [[ -d $target ]]; then
     cp "$target/$entry" "$tmp/"
 else

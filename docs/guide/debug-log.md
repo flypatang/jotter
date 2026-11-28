@@ -36,7 +36,7 @@ works even when your notes cannot be opened.
 ## Send it
 
 1. Open a new issue on
-   [github.com/sameerkrmishra/jotter/issues](https://github.com/sameerkrmishra/jotter/issues).
+   [github.com/flypatang/jotter/issues](https://github.com/flypatang/jotter/issues).
 2. Say what you did, what you expected, and what happened. Copy any message exactly.
 3. Attach the debug log file.
 
