@@ -3,6 +3,8 @@ package io.github.flypatang.jotter.app.android
 import android.text.InputType
 import android.view.inputmethod.EditorInfo
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -168,9 +170,25 @@ class MainActivityTest {
         return type
     }
 
-    private fun focus(tag: String) {
+    /**
+     * Taps the field and waits until it really has the focus: the click reaches Compose at once,
+     * but on a slow phone the View that holds the focus comes later than the next idle moment.
+     */
+    private fun focus(
+        scenario: ActivityScenario<MainActivity>,
+        tag: String,
+    ) {
         compose.onNodeWithTag(tag).performScrollTo().performClick()
-        compose.waitForIdle()
+        compose.waitUntil(TIMEOUT_MS) {
+            val focused = compose.onAllNodes(hasTestTag(tag) and isFocused())
+            focused.fetchSemanticsNodes().isNotEmpty() && hasFocusedView(scenario)
+        }
+    }
+
+    private fun hasFocusedView(scenario: ActivityScenario<MainActivity>): Boolean {
+        var focused = false
+        scenario.onActivity { focused = it.window.decorView.findFocus() != null }
+        return focused
     }
 
     @Test
@@ -181,7 +199,7 @@ class MainActivityTest {
             compose.awaitText(FOLDERS_UNAVAILABLE)
             // The WebDAV form's app password and the hub's pairing token.
             listOf("server-password", "hub-token").forEach { tag ->
-                focus(tag)
+                focus(scenario, tag)
                 val type = focusedInputType(scenario)
                 assertEquals(InputType.TYPE_CLASS_TEXT, type and InputType.TYPE_MASK_CLASS, tag)
                 assertEquals(
@@ -192,7 +210,7 @@ class MainActivityTest {
                 assertEquals(0, type and InputType.TYPE_TEXT_FLAG_AUTO_CORRECT, tag)
             }
             // The check can tell: the URL is an ordinary field.
-            focus("server-url")
+            focus(scenario, "server-url")
             val url = focusedInputType(scenario)
             assertTrue(
                 url and InputType.TYPE_MASK_VARIATION != InputType.TYPE_TEXT_VARIATION_PASSWORD,
