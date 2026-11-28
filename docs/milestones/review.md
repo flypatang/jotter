@@ -13,6 +13,7 @@ noted (entries e1 to e3):
 - **2026-11-03**: "Please don't wait for my approval to merge the PRs in this repo."
 
 State checked on 2026-11-07, about 21:00 UTC, with `gh` and `git` against `main` at `ac54ea5`.
+The nightly results and the CI runs on `main` were checked again on 2026-11-28.
 
 ## 1. What to do first
 
@@ -21,7 +22,7 @@ State checked on 2026-11-07, about 21:00 UTC, with `gh` and `git` against `main`
 | 1 | Run the mailbox.org check: desktop to mailbox.org to a second desktop. This is M4's exit criterion | [m4.md, checklist](m4.md#checklist-for-the-maintainer-mailboxorg) | Not run. M4 is merged but not closed. Nothing about mailbox.org's WebDAV has been tried |
 | 2 | Run the phone and PC check: over Tailscale and over WebDAV. This is M5's exit criterion | [m5.md, checklist](m5.md#checklist-for-the-maintainer-phone-and-pc) | Not run. No real phone, tailnet or WebDAV server has been used from Android |
 | 3 | Work through the before-v1.0 checklist: raise the version, dry run on `main`, AppImage on your desktop, signed APK on your phone, debug log, export and restore | [m6.md, checklist](m6.md#checklist-for-the-maintainer-before-tagging-v10) | Not started. `gradle.properties` says `0.1.0`, code `1`. `release.yml` has never run on `main` or a tag. No keystore exists |
-| 4 | Close issues #28 to #32. [PR #34](https://github.com/sameerkrmishra/jotter/pull/34) fixed their two bugs; the orchestrator was not permitted to close them. [m6.md](m6.md#what-comes-after-m6) asks for a passing nightly on `7462101` or later first | [m6.md, issue #28](m6.md#issue-28-fixed-by-34) | All five open. The last failing nightly (2026-11-07 10:20 UTC) ran on `ac80a9d`, before #34. Since #34, every scheduled nightly from 2026-11-08 to 2026-11-28 passed: 21 consecutive runs, 50,000 seeds each. CI on `main` at `7462101` and `ac54ea5` was still running; `Reproducible` passed on `7462101` |
+| 4 | Close issues #28 to #32. [PR #34](https://github.com/sameerkrmishra/jotter/pull/34) fixed their two bugs; the orchestrator was not permitted to close them. [m6.md](m6.md#what-comes-after-m6) asked for a passing nightly on `7462101` or later first; that is now met, so they can be closed | [m6.md, issue #28](m6.md#issue-28-fixed-by-34) | All five open. The last failing nightly (2026-11-07 10:20 UTC) ran on `ac80a9d`, before #34. As of 2026-11-28, every scheduled nightly from 2026-11-08 to 2026-11-28 passed: 21 consecutive runs, 50,000 seeds each, all on `de131e4`. CI on `main` passed at `7462101` and `ac54ea5`; `Reproducible` passed on `7462101`. CI on `main`'s head `de131e4` ([run 42416858359](https://github.com/sameerkrmishra/jotter/actions/runs/42416858359)) was cancelled: `check` failed `SharedLogTest.processesWritingAtOnceLoseAndCutNoLineWhileTheyRotate` (`jvmTest`, `SharedLogTest.kt:92`), then printed nothing until its 60-minute timeout (checked 2026-11-28). A fix is being investigated |
 | 5 | Decide whether and when to tag v1.0. Tagging and publishing are yours alone: CI only makes a draft release | [RELEASING.md](../../RELEASING.md), steps 3 to 7 | No tag, no release, draft or published, on GitHub. Nothing is submitted to F-Droid |
 
 Steps 1 and 2 also open the desktop app in a real window for the first time since M2.
@@ -83,7 +84,7 @@ Scrutinise these first. Most are hard or impossible to change after release.
 | a27 | Jotter never changes or replaces a damaged database; it points to a backup or a fresh start | Never make damage worse | [troubleshooting](../guide/troubleshooting.md), [M6](m6.md#decisions-made) | (orchestrator) |
 | a28 | Export database is `VACUUM INTO`, checked, then renamed into place; there is no import, and no restore on Android | A consistent copy while the app runs, never over the live file | `NoteStore.exportTo`, `DatabaseExport`, [M6](m6.md#decisions-made) | (orchestrator) |
 | a29 | A merge's id is the SHA-256 of canonical bytes: the domain `jotter-merge-v1\n`, then note id, parents, stamp, losing parent, content, title, body, tags, pinned and state, in that order and form | Every device must derive the same id for the same merge; `MergeHashTest` pins the bytes | [ADR-0013, canonical bytes](../adr/0013-merge-base-and-covered-heads.md) | Fixed at 1.0 |
-| a30 | Tags compare exactly and keep their case; normalisation trims and collapses a fixed list of whitespace characters, with no Unicode tables | Every platform derives the same tag sets and merge hashes | [ADR-0003, refinements](../adr/0003-revision-dag-and-three-way-merge.md) | Fixed at 1.0 |
+| a30 | Tags compare exactly and keep their case; normalisation trims and collapses a fixed list of whitespace characters, with no Unicode tables | Every platform derives the same tag sets and merge hashes | [ADR-0003, refinements](../adr/0003-revision-dag-and-three-way-merge.md), [M1](m1.md#decisions-made) | Fixed at 1.0 |
 
 ### (b) Security and secrets (17)
 
@@ -186,7 +187,9 @@ modules, M2's packaging gap, M4's SLF4J warnings, the M3 nightly that never ran)
 
 **Testing gaps**
 
-- The nightly is no longer a gap: after #34, every scheduled nightly from 2026-11-08 to 2026-11-28 passed: 21 consecutive runs, 50,000 seeds each.
+- `SharedLogTest.processesWritingAtOnceLoseAndCutNoLineWhileTheyRotate` failed in `check` on
+  `main`'s head `de131e4`, and the job then hung until its 60-minute timeout (checked
+  2026-11-28). A fix is being investigated.
 - An API 26 device-test failure on `main` after #22 was treated as a flake and not
   investigated ([m6.md](m6.md)).
 - Mutation results in `core/sync/scripts/mutants.py` are not committed; one mutant ("lost
