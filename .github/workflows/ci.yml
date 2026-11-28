@@ -58,7 +58,28 @@ jobs:
 
       # The runner image ships an Android SDK at $ANDROID_HOME with its licenses
       # accepted, so AGP downloads any missing platform or build-tools itself.
-      - run: ./gradlew check
+      # Below the job's limit, so that if anything hangs (a test, or the Gradle daemon or a worker,
+      # which no task timeout reaches), there is time to record what was running and upload the
+      # reports. Once, a check sat 49 minutes after a test failed and left neither. Gradle cancels
+      # the build when the step times out, which may end what hung, so a watchdog records it 3
+      # minutes before. It is stopped when Gradle exits, and the step's status is Gradle's.
+      - run: |
+          (sleep 2520 && .github/scripts/dump-processes.sh before-timeout) \
+            > /dev/null 2>&1 < /dev/null &
+          watchdog=$!
+          status=0
+          ./gradlew check || status=$?
+          pkill -P "$watchdog" || true
+          kill "$watchdog" 2> /dev/null || true
+          exit "$status"
+        timeout-minutes: 45
+
+      # Whatever is still running after a failure or the timeout; see the script. Bounded, so the
+      # upload below still has its time.
+      - if: failure()
+        timeout-minutes: 3
+        continue-on-error: true
+        run: .github/scripts/dump-processes.sh after-failure
 
       - if: github.ref == 'refs/heads/main' && steps.konan.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

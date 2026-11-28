@@ -4,6 +4,7 @@
 import dev.detekt.gradle.Detekt
 import dev.detekt.gradle.extensions.FailOnSeverity
 import java.io.File
+import java.time.Duration
 
 plugins {
     id("org.jlleitschuh.gradle.ktlint")
@@ -42,6 +43,17 @@ tasks.withType<Detekt>().configureEach {
             .get()
             .path + File.separator
     exclude { element -> element.file.path.startsWith(generated) }
+}
+
+// A test task that hangs fails on its own, naming itself, instead of holding the build until the
+// CI job's limit. Gradle stops a task at its timeout and kills the test process it runs: the JVM's
+// test worker or the native test binary. It does not reach a hang outside the test tasks, such as
+// in the Gradle daemon or a worker after a build failed; for that, ci.yml records what is running.
+// The slowest test tasks of `check`, the native ones of core:storage, core:merge and core:model,
+// took under 10 minutes on CI. A module whose tests can run longer on purpose lifts the limit for
+// those runs itself: core:sync, for a simulator range.
+tasks.withType<AbstractTestTask>().configureEach {
+    timeout = Duration.ofMinutes(20)
 }
 
 // An Android application has no JVM target: its host tests run the debug build. It must apply its

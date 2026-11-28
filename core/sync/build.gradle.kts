@@ -36,6 +36,12 @@ tasks.withType<AbstractTestTask>().configureEach {
     listOf("JOTTER_SIM_START", "JOTTER_SIM_CASES").forEach { name ->
         inputs.property(name, providers.environmentVariable(name).orElse(""))
     }
+    // A range of seeds takes as long as it is long: the nightly's 50000 take some 80 minutes. So
+    // a run with a range has no test task timeout from jotter.quality; the CI job that runs it
+    // has its own limit. Registered after jotter.quality's action, so this one wins.
+    if (providers.environmentVariable("JOTTER_SIM_CASES").isPresent) {
+        timeout.set(null as java.time.Duration?)
+    }
 }
 
 // core:storage's database needs SQLite, whose Android artifact has it only for device ABIs. The
