@@ -8,7 +8,8 @@ import okio.Path
 
 /**
  * Creates [directory] and its parents. [directory] itself is made readable by this user alone
- * (0700), and so made if it exists with a wider mode and is this user's.
+ * (0700), and so made if it exists with a wider mode and is this user's. Another process that
+ * creates it at the same moment, as CLI commands started at once do, is no failure.
  *
  * @throws okio.IOException if it cannot be created, or is not a directory.
  */
