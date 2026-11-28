@@ -1,10 +1,11 @@
 # Install Jotter
 
-No release is published yet. Until then, build from source: see
-[Before a release](#before-a-release-build-from-source) below.
+Download Jotter from the [Releases page](https://github.com/flypatang/jotter/releases).
+The first release, 0.1.0, is a pre-release: an early version, marked "Pre-release" there,
+that has not yet been tried on real phones or with real WebDAV servers. Keep a backup of
+your notes ([Back up and restore](backup.md)). Jotter will be on F-Droid later.
 
-Every release will be on the [Releases page](https://github.com/flypatang/jotter/releases).
-It has three files you might want, and a list of checksums:
+Each release has three files you might want, and a list of checksums:
 
 | File | What it is |
 |---|---|
@@ -13,7 +14,8 @@ It has three files you might want, and a list of checksums:
 | `jotter-X.Y.Z.apk` | The Android app, for Android 8.0 and newer |
 | `SHA256SUMS` | Checksums of the files above |
 
-`X.Y.Z` is the version number, such as `1.0.0`.
+`X.Y.Z` is the version number, such as `0.1.0`: the first release's files are
+`Jotter-0.1.0-x86_64.AppImage`, `jotter-cli-0.1.0.zip` and `jotter-0.1.0.apk`.
 
 ## Check the download (optional)
 
@@ -31,19 +33,19 @@ Each file you have should say `OK`.
 
    ```
    mkdir -p ~/Applications
-   mv ~/Downloads/Jotter-1.0.0-x86_64.AppImage ~/Applications/
+   mv ~/Downloads/Jotter-0.1.0-x86_64.AppImage ~/Applications/
    ```
 
 2. Allow it to run:
 
    ```
-   chmod +x ~/Applications/Jotter-1.0.0-x86_64.AppImage
+   chmod +x ~/Applications/Jotter-0.1.0-x86_64.AppImage
    ```
 
 3. Start it by double-clicking it in your file manager, or:
 
    ```
-   ~/Applications/Jotter-1.0.0-x86_64.AppImage
+   ~/Applications/Jotter-0.1.0-x86_64.AppImage
    ```
 
 To put Jotter in your app menu, use a tool such as Gear Lever or AppImageLauncher.
@@ -54,12 +56,12 @@ the AppImage:
 
 ```
 mkdir -p ~/.local/bin
-ln -s ~/Applications/Jotter-1.0.0-x86_64.AppImage ~/.local/bin/jotter
+ln -s ~/Applications/Jotter-0.1.0-x86_64.AppImage ~/.local/bin/jotter
 jotter list
 ```
 
 Started under the name `jotter`, the AppImage acts as the command, not the app. You can
-also run the command without a link: `~/Applications/Jotter-1.0.0-x86_64.AppImage cli list`.
+also run the command without a link: `~/Applications/Jotter-0.1.0-x86_64.AppImage cli list`.
 
 If your terminal says `jotter: command not found`, `~/.local/bin` is not on your `PATH`.
 Many systems add it when you log in again.
@@ -67,7 +69,7 @@ Many systems add it when you log in again.
 **Updating.** Download the new AppImage and point the link at it:
 
 ```
-ln -sf ~/Applications/Jotter-1.1.0-x86_64.AppImage ~/.local/bin/jotter
+ln -sf ~/Applications/Jotter-0.2.0-x86_64.AppImage ~/.local/bin/jotter
 ```
 
 **If it does not start.** AppImages need FUSE. Without it, start it with
@@ -85,7 +87,7 @@ start quickly. The zip unpacks into a folder named `jotter`:
 ```
 mkdir -p ~/Applications ~/.local/bin
 cd ~/Applications
-unzip ~/Downloads/jotter-cli-1.0.0.zip
+unzip ~/Downloads/jotter-cli-0.1.0.zip
 ln -s ~/Applications/jotter/bin/jotter ~/.local/bin/jotter
 jotter --help
 ```
@@ -94,23 +96,27 @@ The command and the desktop app use the same notes file, so you can use both.
 
 ## Android
 
-1. On your phone, open the Releases page and download `jotter-X.Y.Z.apk`.
+1. On your phone, open the [Releases page](https://github.com/flypatang/jotter/releases)
+   and download `jotter-X.Y.Z.apk`, such as `jotter-0.1.0.apk`. Of the APK files there,
+   only this one installs: `jotter-X.Y.Z-unsigned.apk` is for checking builds.
 2. Open the downloaded file. Android asks you to allow your browser or file manager to
    install apps. Allow it, then tap **Install**.
 3. Open Jotter from your app list.
 
-Jotter will also be on F-Droid later, which keeps it up to date for you.
+Jotter is not on F-Droid yet. It will be later, and F-Droid then keeps it up to date for
+you. Until then, new versions are on the Releases page.
 
 Not tested for this guide: installing from a phone's browser or file manager. The app
-itself was installed on an emulator with Android's developer tools, and no signed APK
-existed yet.
+itself was installed on an emulator with Android's developer tools, from a test build, not
+the signed release APK.
 
-## Before a release: build from source
+## Build from source
 
-This needs a JDK to start Gradle (Gradle fetches JDK 21 by itself) and, for the phone app,
-the Android SDK. [CONTRIBUTING.md](../../CONTRIBUTING.md) lists these under
-"Prerequisites", but it is written for developers and does not show how to build the apps.
-From a copy of the repository, with `ANDROID_HOME` set to where your Android SDK is:
+You do not need this to use Jotter. It needs a JDK to start Gradle (Gradle fetches JDK 21
+by itself) and, for the phone app, the Android SDK. [CONTRIBUTING.md](../../CONTRIBUTING.md)
+lists these under "Prerequisites", but it is written for developers and does not show how to
+build the apps. From a copy of the repository, with `ANDROID_HOME` set to where your Android
+SDK is:
 
 ```
 ./gradlew :app:cli:installDist
