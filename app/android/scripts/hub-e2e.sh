@@ -61,9 +61,9 @@ token=$(cat "$dir/token")
 
 "$adb" -s "$serial" reverse "tcp:$port" "tcp:$port" > /dev/null
 "$adb" -s "$serial" shell am instrument -w \
-    -e class io.github.sameerkrmishra.jotter.app.android.HubEndToEndTest \
+    -e class io.github.flypatang.jotter.app.android.HubEndToEndTest \
     -e hubPort "$port" -e hubToken "$token" \
-    io.github.sameerkrmishra.jotter.test/androidx.test.runner.AndroidJUnitRunner \
+    io.github.flypatang.jotter.test/androidx.test.runner.AndroidJUnitRunner \
     | tr -d '\r' > "$dir/phone.log"
 phone=0
 grep -q '^OK (1 test)$' "$dir/phone.log" || phone=1

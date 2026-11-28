@@ -184,7 +184,7 @@ M = [
 ]
 
 RESULTS = ("core/sync/build/test-results/jvmTest/"
-           "TEST-io.github.sameerkrmishra.jotter.core.sync.ConvergenceTest.xml")
+           "TEST-io.github.flypatang.jotter.core.sync.ConvergenceTest.xml")
 PER_MUTANT_SECONDS = 900
 
 

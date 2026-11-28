@@ -33,7 +33,7 @@ build fails if the name is not three numbers or the code is not positive. A rele
 code by one and tags the commit `vMAJOR.MINOR.PATCH`. Nothing reads the clock, the commit or the
 machine. Two literals rather than a code computed from the name, because F-Droid's update
 checker reads each with a regular expression (`UpdateCheckData` in the
-[draft recipe](../fdroid/io.github.sameerkrmishra.jotter.yml)) and cannot compute.
+[draft recipe](../fdroid/io.github.flypatang.jotter.yml)) and cannot compute.
 
 **Release builds are unsigned unless the maintainer's keystore is given**
 (`app/android/build.gradle.kts`). With `JOTTER_KEYSTORE` set to a keystore's path, the release

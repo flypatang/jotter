@@ -48,7 +48,7 @@ val liveExcluded =
 // A device has no route to the containers, so the live tests never run there. The filter below
 // does not reach the device test task, which is not an AbstractTestTask.
 deviceTest {
-    runnerArguments["notPackage"] = "io.github.sameerkrmishra.jotter.backend.webdav.live"
+    runnerArguments["notPackage"] = "io.github.flypatang.jotter.backend.webdav.live"
 }
 
 tasks.withType<AbstractTestTask>().configureEach {

@@ -8,7 +8,7 @@ What F-Droid needs from Jotter, and what was checked
   `full_description.txt`, `changelogs/<versionCode>.txt` and `images/icon.png` (512 × 512, drawn
   from the launcher icon's vector, `res/drawable/ic_launcher_foreground.xml` on its background
   colour, cut to the adaptive icon's visible 72 dp). No screenshots yet.
-- **Build recipe:** [io.github.sameerkrmishra.jotter.yml](io.github.sameerkrmishra.jotter.yml),
+- **Build recipe:** [io.github.flypatang.jotter.yml](io.github.flypatang.jotter.yml),
   a draft for `metadata/` in [fdroiddata](https://gitlab.com/fdroid/fdroiddata). The maintainer
   submits it; [RELEASING.md](../../RELEASING.md) has the release steps it relies on.
 
@@ -18,7 +18,7 @@ What F-Droid needs from Jotter, and what was checked
    `AllowedAPKSigningKeys`.
 2. Check the recipe's `sudo` lines against F-Droid's current build server image: they install
    JDK 21, which the build requires.
-3. Run `fdroid lint` and `fdroid build -v -l io.github.sameerkrmishra.jotter` in a checkout of
+3. Run `fdroid lint` and `fdroid build -v -l io.github.flypatang.jotter` in a checkout of
    fdroiddata with the recipe in `metadata/`, if possible on F-Droid's build server image
    (`fdroidserver` in Docker). Neither has been run.
 4. Look at what `fdroid scanner` reports. Expected: `gradle/wrapper/gradle-wrapper.jar`, which

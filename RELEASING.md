@@ -139,7 +139,7 @@ and its build log says which file differs: compare with `reproducible-build.sh` 
 
 The first submission is a merge request to
 [fdroiddata](https://gitlab.com/fdroid/fdroiddata) with
-[docs/fdroid/io.github.sameerkrmishra.jotter.yml](docs/fdroid/io.github.sameerkrmishra.jotter.yml),
+[docs/fdroid/io.github.flypatang.jotter.yml](docs/fdroid/io.github.flypatang.jotter.yml),
 after the first published release and the steps in [docs/fdroid/README.md](docs/fdroid/README.md):
 fill in the recipe's `commit` with the tag's commit and `AllowedAPKSigningKeys` with the
 certificate digest from step 5, and run `fdroid lint` and `fdroid build`. Later releases need

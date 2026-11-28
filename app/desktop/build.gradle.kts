@@ -20,12 +20,12 @@ val packagingJdk =
         .launcherFor { languageVersion = JavaLanguageVersion.of(21) }
         .map { it.metadata.installationPath }
 
-val appId = "io.github.sameerkrmishra.jotter"
+val appId = "io.github.flypatang.jotter"
 val icon = rootProject.file("fastlane/metadata/android/en-US/images/icon.png")
 
 compose.desktop {
     application {
-        mainClass = "io.github.sameerkrmishra.jotter.app.desktop.MainKt"
+        mainClass = "io.github.flypatang.jotter.app.desktop.MainKt"
         javaHome = packagingJdk.get().asFile.absolutePath
 
         nativeDistributions {
