@@ -130,6 +130,9 @@ The examples release 1.0.0; use the new version everywhere.
    gh release edit v1.0.0 --draft=false --latest
    ```
 
+   For a pre-release (0.x), publish with
+   `gh release edit vX.Y.Z --draft=false --prerelease --latest=false` instead.
+
 F-Droid's checker notices the tag, builds the commit without a signature, downloads the
 `Binaries` APK (`jotter-1.0.0.apk` from the release), copies its signature onto its own build and
 publishes the result if it verifies. If it does not, F-Droid publishes nothing for that version,
