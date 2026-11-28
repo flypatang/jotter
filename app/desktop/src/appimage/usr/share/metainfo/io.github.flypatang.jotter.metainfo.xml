@@ -19,8 +19,8 @@
     </p>
   </description>
   <launchable type="desktop-id">io.github.flypatang.jotter.desktop</launchable>
-  <url type="homepage">https://github.com/sameerkrmishra/jotter</url>
-  <url type="bugtracker">https://github.com/sameerkrmishra/jotter/issues</url>
+  <url type="homepage">https://github.com/flypatang/jotter</url>
+  <url type="bugtracker">https://github.com/flypatang/jotter/issues</url>
   <content_rating type="oars-1.1"/>
   <categories>
     <category>Office</category>

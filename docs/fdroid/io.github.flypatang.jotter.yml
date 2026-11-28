@@ -7,18 +7,18 @@ Categories:
   - Writing
 License: Apache-2.0
 AuthorName: The Jotter Authors
-SourceCode: https://github.com/sameerkrmishra/jotter
-IssueTracker: https://github.com/sameerkrmishra/jotter/issues
-Changelog: https://github.com/sameerkrmishra/jotter/releases
+SourceCode: https://github.com/flypatang/jotter
+IssueTracker: https://github.com/flypatang/jotter/issues
+Changelog: https://github.com/flypatang/jotter/releases
 
 AutoName: Jotter
 
 RepoType: git
-Repo: https://github.com/sameerkrmishra/jotter.git
+Repo: https://github.com/flypatang/jotter.git
 # The maintainer's signed APK for each tag. F-Droid builds the same commit unsigned, copies this
 # APK's signature onto its build and publishes it only if the signature then verifies, so users
 # get the maintainer's signature from either source (reproducible builds, ADR-0019).
-Binaries: https://github.com/sameerkrmishra/jotter/releases/download/v%v/jotter-%v.apk
+Binaries: https://github.com/flypatang/jotter/releases/download/v%v/jotter-%v.apk
 
 Builds:
   - versionName: 0.1.0

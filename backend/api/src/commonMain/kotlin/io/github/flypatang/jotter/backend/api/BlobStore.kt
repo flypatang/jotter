@@ -2,7 +2,7 @@ package io.github.flypatang.jotter.backend.api
 
 /**
  * A dumb file store: the only thing a sync backend has to be
- * ([ADR-0004](https://github.com/sameerkrmishra/jotter/blob/main/docs/adr/0004-immutable-change-segments.md)).
+ * ([ADR-0004](https://github.com/flypatang/jotter/blob/main/docs/adr/0004-immutable-change-segments.md)).
  * Implementations must not interpret file contents.
  *
  * **Paths.** Every path is relative to the store's root, with `/` between segments, and is checked
